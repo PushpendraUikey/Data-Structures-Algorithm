@@ -37,3 +37,55 @@ public:
         return true;
     }
 };
+
+class SolutionState {
+    inline int state(int u, int p) {
+        return 2*u + p;
+    }
+public:
+    bool isBipartite(vector<vector<int>>& graph) {
+        int n = graph.size();
+        vector<vector<int>> adj(2*n);
+        for(int u=0; u<n; u++) {
+            for(auto v: graph[u]) {
+                int from = state(u, 0);
+                int to = state(v, 1);
+                adj[from].push_back(to);
+                
+                from = state(u, 1);
+                to = state(v, 0);
+                adj[from].push_back(to);
+            }
+        }
+
+        vector<bool> reached(2*n, false);
+        for(int s = 0; s<n; s++) {
+            if(reached[state(s, 0)] || reached[state(s, 1)]) {
+                continue;
+            }
+            queue<int> q;
+            q.push(state(s, 0));
+            reached[state(s, 0)] = true;
+            while(!q.empty()) {
+                int x = q.front(); q.pop();
+                int u = x/2;
+                int p = x%2;
+                for(auto v: graph[u]) {
+                    int nextState = state(v, 1-p);
+                    if(reached[nextState]) {
+                        continue;
+                    }
+                    reached[nextState] = true;
+                    q.push(nextState);
+                }
+            }
+
+            for(int u=0; u<n; u++) {
+                if(reached[state(u, 0)] && reached[state(u, 1)]) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+};

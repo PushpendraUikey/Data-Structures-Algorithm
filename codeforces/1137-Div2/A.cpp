@@ -5,29 +5,10 @@ using namespace std;
 void solve() {
     long long x;
     cin >> x;
-    int evencnt = 0;
-    int oddcnt = 0;
-    for(long long i=1; i<=(long long)floor(sqrt(x)); i++) {
-        if(x % i == 0) {
-            long long j = x / i;
-            if(i & 1) {
-                oddcnt++;
-            }else {
-                evencnt++;
-            }
-            if(j != i) {
-                if(j & 1) {
-                    oddcnt++;
-                }else {
-                    evencnt++;
-                }
-            }
-        }
-    }
-    if(evencnt != oddcnt) {
-        cout << "YES\n";
-    } else {
+    if(x%2LL == 0 && x % 4LL != 0) {
         cout << "NO\n";
+    } else {
+        cout << "YES\n";
     }
 }
 int main(){

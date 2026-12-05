@@ -36,14 +36,17 @@ void solve() {
     int ans = m + n;
     for(int win=1; win<=min(m,n); win++) {
         for(int i=0; i<=m-win; i++) {
+            bool found = false;
             string sub_a = a.substr(i, win);
             for(int j=0; j<=n-win; j++) {
                 string sub_b = b.substr(j, win);
                 if(sub_a == sub_b) {
                     ans = m + n - 2*win;
+                    found = true;
                     break; // search larger window
                 }
             }
+            if(found) break; // search larger window
         }
     }
     cout << ans << '\n';

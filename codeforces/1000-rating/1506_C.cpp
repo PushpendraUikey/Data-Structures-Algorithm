@@ -1,7 +1,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-void solve() {
+void solve1() {
     string a, b;
     cin >> a >> b;
     int m = a.length();
@@ -28,6 +28,26 @@ void solve() {
     cout << -1 << "\n";
 }
 
+void solve() {
+    string a, b;
+    cin >> a >> b;
+    int m = a.length();
+    int n = b.length();
+    int ans = m + n;
+    for(int win=1; win<=min(m,n); win++) {
+        for(int i=0; i<=m-win; i++) {
+            string sub_a = a.substr(i, win);
+            for(int j=0; j<=n-win; j++) {
+                string sub_b = b.substr(j, win);
+                if(sub_a == sub_b) {
+                    ans = m + n - 2*win;
+                    break; // search larger window
+                }
+            }
+        }
+    }
+    cout << ans << '\n';
+}
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);

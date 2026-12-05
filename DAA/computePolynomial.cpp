@@ -20,3 +20,13 @@ long long computePoly(std::vector<int>&coeff, int alpha){
 
     return ans;
 }
+
+long long computePoly2(std::vector<int>&coeff, int alpha){
+    int n = coeff.size();
+
+    long long ans = 0;
+    for(int i=n-1; i>=0; i--){
+        ans = alpha*ans + coeff[i];
+    }
+    return ans;
+}

@@ -3,9 +3,14 @@ using namespace std;
 
 
 // Here trying to find the median of an array using divide and conquer technique.
+mt19937 rng(chrono::steady_clock::now().time_since_epoch().count());
 
 int partition(vector<int> &arr, int low, int high) {
-    int pivot = arr[high];          // Random selection like quick sort.
+    // Random pivot: pick a random index, then park that element at 'high',
+    // because the loop below assumes the pivot sits at 'high'.
+    int random_index = uniform_int_distribution<int>(low, high)(rng);
+    swap(arr[random_index], arr[high]);
+    int pivot = arr[high];
     int i = low;
     for (int j = low; j < high; j++) {
         if (arr[j] < pivot) {

@@ -1,50 +1,58 @@
-#include <bits/stdc++.h>
-using namespace std;
-
 /*
-Analysis:
-1. First I needed to figure out the constraints based on which
-I derived the window on which elements need to be constant so that
-all the elements for a particular slot are constant
-2. In order to efficiently check if elements in a window are constant
-used a prefix array that stores the length of elements that are constant
-in the array starting from that index.
-*/
+ * File:    B.cpp
+ * Author:  Pushpendra Uikey
+ * Problem: Codeforces Round 1137 (Div. 2) - Problem B
+ *
+ *   Given an array a of length n and an integer k, count the positions i (1 <= i <= k) that hold
+ *   the same number in every subsequence of a of length k.
+ *
+ * Idea:
+ *   Slot i needs i-1 elements before it and k-i after it, so it can hold exactly the elements
+ *   a[i..i+(n-k)]: a window of length n-k+1.
+ *   The slot is fixed iff that whole window is constant. Precompute run[i] = number of equal
+ *   elements in a row starting at i; the window is constant iff run[i] >= n-k+1.
+ *
+ * Complexity: O(n) per test case.
+ */
+
+#include <iostream>
+
 int a[200005];
-int pre[200005];
+int run[200005];   // run[i] = length of the block of equal elements starting at i (going right)
+
 void solve() {
     int n, k;
-    cin >> n >> k;
-    for(int i=0; i<n; i++) {
-        cin >> a[i];
-        pre[i] = 0;
+    std::cin >> n >> k;
+    for (int i = 0; i < n; i++) {
+        std::cin >> a[i];
     }
-    pre[n-1] = 1;
-    for(int i=n-2; i>=0; i--) {
-        if(a[i] == a[i+1]) {
-            pre[i] = pre[i+1]+1;
+
+    // Right to left, because run[i] depends on run[i + 1].
+    run[n - 1] = 1;
+    for (int i = n - 2; i >= 0; i--) {
+        if (a[i] == a[i + 1]) {
+            run[i] = run[i + 1] + 1;
         } else {
-            pre[i] = 1;
+            run[i] = 1;
         }
     }
+
+    int window = n - k + 1;
     int cnt = 0;
-    for(int i=1; i<=k; i++) {
-        int windowleng = n-k+1;
-        if(pre[i-1] >= windowleng) {
+    for (int i = 0; i < k; i++) {
+        if (run[i] >= window) {
             cnt++;
         }
     }
-
-    cout << cnt << '\n';
+    std::cout << cnt << '\n';
 }
 
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-    int t;
-    cin >> t;
-    while(t--) {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+    int tt;
+    std::cin >> tt;
+    while (tt--) {
         solve();
     }
-    return 0;
 }

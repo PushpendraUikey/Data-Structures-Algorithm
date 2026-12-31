@@ -1,5 +1,5 @@
 #include <bits/stdc++.h>
-#include </home/pushpendra/DSA(Project)/combinatorics/binomialCoeff.cpp>
+#include "binomial_coefficient.cpp"
 #define ll long long
 using namespace std;
 
